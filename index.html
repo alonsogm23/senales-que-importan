@@ -155,7 +155,7 @@
       --peach-dark: #e8d5c0;
       --text-dark: #1a2e2a;
       --text-mid: #4a6560;
-      --text-light: #7a9490;
+      --text-light: #536d66;
       --white: #ffffff;
       --border: #e2eeeb;
       --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -489,7 +489,7 @@
 
     .section-subtitle {
       color: var(--text-mid);
-      font-size: 0.95rem;
+      font-size: 1rem;
       margin-bottom: 2rem;
     }
 
@@ -520,7 +520,7 @@
     .sobre-text p {
       color: var(--text-mid);
       margin-bottom: 1rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
       max-width: 680px;
     }
 
@@ -684,7 +684,7 @@
     }
 
     .area-card p {
-      font-size: 0.82rem;
+      font-size: 1rem;
       color: var(--text-light);
       line-height: 1.55;
       position: relative;
@@ -1047,7 +1047,7 @@
     }
 
     .acceso-card p {
-      font-size: 0.83rem;
+      font-size: 1rem;
       color: var(--text-mid);
       margin-bottom: 1.5rem;
     }
@@ -1235,7 +1235,7 @@
 
     .senales-text p {
       color: var(--text-mid);
-      font-size: 0.9rem;
+      font-size: 1rem;
       margin-bottom: 1.5rem;
     }
 
@@ -1300,7 +1300,7 @@
     .galeria-caption {
       padding: 1rem 1.1rem 1.2rem;
       color: var(--text-mid);
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1.5;
     }
 
@@ -1320,25 +1320,16 @@
       margin: 0;
     }
 
+    /* Large hit areas with restrained visual indicators. */
     .galeria-dots button {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: var(--text-light);
-      opacity: 0.35;
-      padding: 0;
-      cursor: pointer;
-      transition: opacity 0.3s ease, width 0.3s ease, background 0.3s ease;
+      width:44px; height:44px; border:0; border-radius:12px;
+      padding:0; display:grid; place-items:center; background:transparent; cursor:pointer;
     }
-
-    .galeria-dots button:hover { opacity: 0.7; }
-
-    .galeria-dots button.is-active {
-      opacity: 1;
-      width: 26px;
-      background: var(--green-dark);
+    .galeria-dots button::before {
+      content:''; width:9px; height:9px; border-radius:999px; background:var(--text-light);
     }
+    .galeria-dots button.is-active::before { width:26px; background:var(--green-dark); }
+    .galeria-dots button:hover { background:var(--green-light); }
 
     @media (min-width: 720px) {
       .galeria-item { flex: 0 0 62%; max-width: 460px; }
@@ -1412,7 +1403,7 @@
     .contacto-item a,
     .contacto-item span {
       color: var(--text-mid);
-      font-size: 0.85rem;
+      font-size: 1rem;
       text-decoration: none;
       transition: color 0.2s ease;
     }
@@ -1421,10 +1412,10 @@
 
     footer {
       background: var(--green-dark);
-      color: rgba(255,255,255,0.7);
+      color: #f1f7f5;
       padding: 2rem;
       text-align: center;
-      font-size: 0.83rem;
+      font-size: 0.95rem;
     }
 
     footer strong { color: white; }
@@ -1637,6 +1628,18 @@
       .consulta-grid .consulta-content h3 { font-size:1.3rem; }
       .consulta-grid .consulta-meta { flex-wrap:wrap; gap:.25rem; }
     }
+
+    /* A04: readable secondary text, visible focus and comfortable touch controls. */
+    a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+      outline:3px solid var(--green-dark); outline-offset:4px;
+      box-shadow:0 0 0 4px white;
+    }
+    .nav-links a { min-height:44px; display:inline-flex; align-items:center; }
+    .btn { min-height:44px; }
+    .contacto-item a { display:inline-flex; align-items:center; min-height:44px; overflow-wrap:anywhere; max-width:100%; }
+    .contacto-item > div { min-width:0; }
+    .hero-location { color:var(--text-light); }
+    @media(max-width:900px) { .nav-links a { display:flex; } }
   </style>
 </head>
 
@@ -2138,11 +2141,11 @@
         </div>
       </div>
 
-      <div class="galeria-dots reveal" id="galeriaDots" role="tablist" aria-label="Seleccionar imagen">
-        <button type="button" class="is-active" data-index="0" aria-label="Imagen 1 de 4"></button>
-        <button type="button" data-index="1" aria-label="Imagen 2 de 4"></button>
-        <button type="button" data-index="2" aria-label="Imagen 3 de 4"></button>
-        <button type="button" data-index="3" aria-label="Imagen 4 de 4"></button>
+      <div class="galeria-dots reveal" id="galeriaDots" role="group" aria-label="Seleccionar imagen">
+        <button type="button" class="is-active" data-index="0" aria-pressed="true" aria-label="Imagen 1 de 4"></button>
+        <button type="button" data-index="1" aria-pressed="false" aria-label="Imagen 2 de 4"></button>
+        <button type="button" data-index="2" aria-pressed="false" aria-label="Imagen 3 de 4"></button>
+        <button type="button" data-index="3" aria-pressed="false" aria-label="Imagen 4 de 4"></button>
       </div>
     </div>
   </section>
@@ -2268,7 +2271,10 @@
       function setActive(i) {
         current = ((i % items.length) + items.length) % items.length;
         items.forEach((el, idx) => el.classList.toggle('is-active', idx === current));
-        dots.forEach((el, idx)  => el.classList.toggle('is-active', idx === current));
+        dots.forEach((el, idx) => {
+          el.classList.toggle('is-active', idx === current);
+          el.setAttribute('aria-pressed', idx === current ? 'true' : 'false');
+        });
       }
 
       function scrollTo(i) {
