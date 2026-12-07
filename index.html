@@ -238,6 +238,9 @@
       transition: transform 0.4s var(--ease-expo), box-shadow 0.4s var(--ease-expo);
     }
 
+    /* Preserve the fixed circular crop with responsive image sources. */
+    .nav-logo picture, .hero-photo picture { display: contents; }
+
     .nav-logo img {
       width: 100%;
       height: 100%;
@@ -1849,8 +1852,11 @@
     <div class="nav-left">
       <a class="nav-brand" href="#inicio" aria-label="Inicio — Dr. Denis Gómez Recabarren">
         <div class="nav-logo">
-          <img src="./Copia%20de%20logo-dr-denis.PNG" alt="Logo Dr. Denis Gómez Recabarren"
-               onerror="this.onerror=null; this.src='./Copia%20de%20logo-dr-denis.png';">
+          <picture>
+              <source type="image/webp" srcset="assets/images/logo-doctor-64.webp 64w, assets/images/logo-doctor-128.webp 128w" sizes="52px">
+              <img src="./Copia%20de%20logo-dr-denis.PNG" alt="Logo Dr. Denis Gómez Recabarren"
+               onerror="this.onerror=null; this.src='./Copia%20de%20logo-dr-denis.png';" width="1254" height="1254" decoding="async"/>
+            </picture>
         </div>
       </a>
 
@@ -1884,7 +1890,10 @@
 
   <div id="inicio" class="hero">
     <div class="hero-photo">
-      <img src="foto-doctor.png" alt="Dr. Denis Gómez Recabarren"/>
+      <picture>
+              <source type="image/webp" srcset="assets/images/foto-doctor-320.webp 320w, assets/images/foto-doctor-640.webp 640w" sizes="(max-width: 900px) 210px, 240px">
+              <img src="foto-doctor.png" alt="Dr. Denis Gómez Recabarren" width="1536" height="1024" decoding="async" fetchpriority="high"/>
+            </picture>
     </div>
 
     <div class="hero-text">
@@ -2312,9 +2321,12 @@
       <div class="galeria-carousel reveal" id="galeriaCarousel" aria-roledescription="carrusel" aria-label="Material informativo del Dr. Denis Gómez Recabarren">
         <div class="galeria-track" id="galeriaTrack">
           <figure class="galeria-item" aria-roledescription="diapositiva" aria-label="1 de 4">
-            <img src="dr-denis-gomez-psiquiatra-infantil-adolescente-vina-del-mar.png"
+            <picture>
+              <source type="image/webp" srcset="assets/images/dr-denis-gomez-psiquiatra-infantil-adolescente-vina-del-mar-420.webp 420w, assets/images/dr-denis-gomez-psiquiatra-infantil-adolescente-vina-del-mar-840.webp 840w" sizes="(max-width: 560px) calc(100vw - 48px), 420px">
+              <img src="dr-denis-gomez-psiquiatra-infantil-adolescente-vina-del-mar.png"
                  alt="Dr. Denis Gómez Recabarren, psiquiatra infantil y adolescente en Viña del Mar — atención presencial y online para niños, adolescentes y familias (TEA, TDAH, ansiedad, ánimo y conducta)"
                  width="1254" height="1254" loading="lazy" decoding="async"/>
+            </picture>
             <figcaption class="galeria-caption">
               <strong>Psiquiatra infantil y adolescente en Viña del Mar</strong>
               Acompañamiento profesional para niños, adolescentes y familias: TEA, TDAH, ansiedad, ánimo y conducta.
@@ -2322,9 +2334,12 @@
           </figure>
 
           <figure class="galeria-item" aria-roledescription="diapositiva" aria-label="2 de 4">
-            <img src="etapa-o-necesita-ayuda-psiquiatra-infantil-vina-del-mar.jpg"
+            <picture>
+              <source type="image/webp" srcset="assets/images/etapa-o-necesita-ayuda-psiquiatra-infantil-vina-del-mar-420.webp 420w, assets/images/etapa-o-necesita-ayuda-psiquiatra-infantil-vina-del-mar-840.webp 840w" sizes="(max-width: 560px) calc(100vw - 48px), 420px">
+              <img src="etapa-o-necesita-ayuda-psiquiatra-infantil-vina-del-mar.jpg"
                  alt="¿Es una etapa o necesita ayuda? Guía del Dr. Denis Gómez Recabarren, psiquiatra infantil en Viña del Mar, sobre cuándo solicitar una evaluación profesional para niños y adolescentes"
                  width="1254" height="1254" loading="lazy" decoding="async"/>
+            </picture>
             <figcaption class="galeria-caption">
               <strong>¿Es una etapa o necesita ayuda?</strong>
               Cuándo una situación forma parte del desarrollo y cuándo merece una evaluación psiquiátrica.
@@ -2332,9 +2347,12 @@
           </figure>
 
           <figure class="galeria-item" aria-roledescription="diapositiva" aria-label="3 de 4">
-            <img src="senales-salud-mental-ninos-adolescentes-vina-del-mar.jpg"
+            <picture>
+              <source type="image/webp" srcset="assets/images/senales-salud-mental-ninos-adolescentes-vina-del-mar-420.webp 420w, assets/images/senales-salud-mental-ninos-adolescentes-vina-del-mar-840.webp 840w" sizes="(max-width: 560px) calc(100vw - 48px), 420px">
+              <img src="senales-salud-mental-ninos-adolescentes-vina-del-mar.jpg"
                  alt="Señales de salud mental en niños y adolescentes que merecen atención: cambios de ánimo, aislamiento, ansiedad y dificultades de atención — Dr. Denis Gómez Recabarren, psiquiatra infantil Viña del Mar"
                  width="1254" height="1254" loading="lazy" decoding="async"/>
+            </picture>
             <figcaption class="galeria-caption">
               <strong>Algunas señales merecen atención</strong>
               Cambios de ánimo, aislamiento, ansiedad y dificultades de atención en niños y adolescentes.
@@ -2342,9 +2360,12 @@
           </figure>
 
           <figure class="galeria-item" aria-roledescription="diapositiva" aria-label="4 de 4">
-            <img src="primera-consulta-psiquiatra-infantil-vina-del-mar.jpg"
+            <picture>
+              <source type="image/webp" srcset="assets/images/primera-consulta-psiquiatra-infantil-vina-del-mar-420.webp 420w, assets/images/primera-consulta-psiquiatra-infantil-vina-del-mar-840.webp 840w" sizes="(max-width: 560px) calc(100vw - 48px), 420px">
+              <img src="primera-consulta-psiquiatra-infantil-vina-del-mar.jpg"
                  alt="¿Cómo es la primera consulta con el Dr. Denis Gómez Recabarren, psiquiatra infantil y adolescente en Viña del Mar? Escucha inicial, evaluación clínica, orientación familiar y plan de abordaje"
                  width="1254" height="1254" loading="lazy" decoding="async"/>
+            </picture>
             <figcaption class="galeria-caption">
               <strong>¿Cómo es la primera consulta?</strong>
               Escucha inicial, evaluación clínica, orientación familiar y plan de abordaje.
@@ -2366,7 +2387,10 @@
     <div class="section-inner">
       <div class="senales-inner">
         <div class="senales-visual reveal" style="animation: slideInLeft 0.9s var(--ease-expo) 0.1s both;">
-          <img src="senales-que-importan.png" alt="Señales que importan" style="width:100%; border-radius:16px; display:block;"/>
+          <picture>
+              <source type="image/webp" srcset="assets/images/senales-que-importan-560.webp 560w, assets/images/senales-que-importan-1120.webp 1120w" sizes="(max-width: 900px) calc(100vw - 48px), 520px">
+              <img src="senales-que-importan.png" alt="Señales que importan" style="width:100%; border-radius:16px; display:block;" width="1122" height="1402" decoding="async" loading="lazy"/>
+            </picture>
         </div>
 
         <div class="senales-text reveal" style="animation: slideInRight 0.9s var(--ease-expo) 0.2s both;">
